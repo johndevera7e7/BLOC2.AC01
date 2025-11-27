@@ -4,29 +4,32 @@ public class Program
 {
     public static void Main()
     {
-        const string InputError = "Error, aquest valor no és valid";
-        const string ValueInRange = "El valor està dins del rang";
-        const string MaxValueInput = "Introduiu el valor màxim: ";
-        const string MinValueInput = "Introduiu el valor mínim: ";
-        const string ValueInput = "Introduiu el valor a verificar: ";
-        const string ValueNotInRange = "El valor no està dins del rang";
+        const string InputError = "Aquest valor no és valid.";
+        const string ValueInput = "Introduiu un valor decimal: ";
+        const string ConvertInput = "Quina conversió voleu fer?";
+        const string ConvertError = "Aquesta no és una conversió disponible.";
 
-        int value1,value2,value3;
+        string[] Convert = { "1: Celsius a Fahrenheit", "2: Fahrenheit a Celsius", "3: Celsius a Kelvin" };
 
+        double value;
+        int convertInput = 0;
         try
         {
-            Console.WriteLine(MaxValueInput);
-            value1 = int.Parse(Console.ReadLine());
-            Console.WriteLine(MinValueInput);
-            value2 = int.Parse(Console.ReadLine());
             Console.WriteLine(ValueInput);
-            value3 = int.Parse(Console.ReadLine());
-            if (InRange(ref  value3, ref value1, ref value2))
+            value = double.Parse(Console.ReadLine());
+            Console.WriteLine(ConvertInput);
+            for (int i = 0; i < Convert.Length; i++)
             {
-                Console.WriteLine(ValueInRange);
+                Console.WriteLine(Convert[i]);
+            }
+            convertInput = int.Parse(Console.ReadLine());
+            if (convertInput < 1 || convertInput > 3)
+            {
+                Console.WriteLine(ConvertError);
             } else
             {
-                Console.WriteLine(ValueNotInRange);
+                Temperature(ref value, ref convertInput);
+                Console.WriteLine(Temperature(ref value, ref convertInput));
             }
             
         } catch (FormatException)
@@ -35,8 +38,19 @@ public class Program
         }
     }
 
-    public static bool InRange(ref int value, ref int maxValue, ref int minValue)
+    public static string Temperature(ref double value, ref int convert)
     {
-        return value <= maxValue && value >= minValue;
+        
+        if (convert == 1)
+        {
+            value = value * 9/5 + 32;
+        } else if (convert == 2) 
+        {
+            value = (value - 32) * 5 / 9;
+        } else if (convert == 3)
+        {
+            value = value + 273.15;
+        }
+            return value.ToString("F2");
     }
 }
