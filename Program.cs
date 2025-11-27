@@ -5,52 +5,41 @@ public class Program
     public static void Main()
     {
         const string InputError = "Aquest valor no és valid.";
-        const string ValueInput = "Introduiu un valor decimal: ";
-        const string ConvertInput = "Quina conversió voleu fer?";
-        const string ConvertError = "Aquesta no és una conversió disponible.";
+        const string HourInput = "Introduiu les hores què heu estat estacionat: ";
+        const string MinuteInput = "Introduiu els minuts què heu estat estacionat: ";
+        const string TotalCost = "El cost total és de: {0}";
 
-        string[] Convert = { "1: Celsius a Fahrenheit", "2: Fahrenheit a Celsius", "3: Celsius a Kelvin" };
+        double hour; 
+        double minute;
 
-        double value;
-        int convertInput = 0;
         try
         {
-            Console.WriteLine(ValueInput);
-            value = double.Parse(Console.ReadLine());
-            Console.WriteLine(ConvertInput);
-            for (int i = 0; i < Convert.Length; i++)
-            {
-                Console.WriteLine(Convert[i]);
-            }
-            convertInput = int.Parse(Console.ReadLine());
-            if (convertInput < 1 || convertInput > 3)
-            {
-                Console.WriteLine(ConvertError);
-            } else
-            {
-                Temperature(ref value, ref convertInput);
-                Console.WriteLine(Temperature(ref value, ref convertInput));
-            }
-            
+            Console.WriteLine(HourInput);
+            hour = double.Parse(Console.ReadLine());
+            Console.WriteLine(MinuteInput);
+            minute = int.Parse(Console.ReadLine());
+            Console.WriteLine(TotalCost,CalculateCost(ref hour, ref minute));
         } catch (FormatException)
         {
             Console.WriteLine(InputError);
         }
     }
 
-    public static string Temperature(ref double value, ref int convert)
+    public static string CalculateCost(ref double valueHour, ref double valueMinute)
     {
-        
-        if (convert == 1)
+        double value = 0.0;
+        valueHour += valueMinute / 60;
+        Console.WriteLine(valueHour);
+        if (valueHour < 2) 
         {
-            value = value * 9/5 + 32;
-        } else if (convert == 2) 
+            value = 3.50 * valueHour;
+        } else if (valueHour >= 2 && valueHour <= 5)
         {
-            value = (value - 32) * 5 / 9;
-        } else if (convert == 3)
+            value = valueHour * 2;
+        } else if (valueHour >= 6)
         {
-            value = value + 273.15;
+            value = valueHour * 1.5;
         }
-            return value.ToString("F2");
+        return value.ToString("F2");
     }
 }
