@@ -12,7 +12,9 @@ public class Program
         string[] Convert = { "1: Celsius a Fahrenheit", "2: Fahrenheit a Celsius", "3: Celsius a Kelvin" };
 
         double value;
-        int convertInput = 0;
+        int convertInput = 0, tries = 3;
+        bool completed = false;
+
         try
         {
             Console.WriteLine(ValueInput);
@@ -22,20 +24,26 @@ public class Program
             {
                 Console.WriteLine(Convert[i]);
             }
-            convertInput = int.Parse(Console.ReadLine());
-            if (convertInput < 1 || convertInput > 3)
-            {
-                Console.WriteLine(ConvertError);
-            } else
-            {
-                Temperature(ref value, ref convertInput);
-                Console.WriteLine(Temperature(ref value, ref convertInput));
-            }
-            
-        } catch (FormatException)
+            do {
+                convertInput = int.Parse(Console.ReadLine());
+                if (convertInput < 1 || convertInput > 3)
+                {
+                    Console.WriteLine(ConvertError);
+                    tries--;
+                }
+                else
+                {
+                    Temperature(ref value, ref convertInput);
+                    Console.WriteLine(Temperature(ref value, ref convertInput));
+                    completed = true;
+                }
+            }while (tries > 0 && !completed);
+        }
+        catch (FormatException)
         {
             Console.WriteLine(InputError);
         }
+         
     }
 
     public static string Temperature(ref double value, ref int convert)
