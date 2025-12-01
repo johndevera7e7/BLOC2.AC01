@@ -1,45 +1,60 @@
-﻿using System.Numerics;
-
+﻿
 public class Program
 {
     public static void Main()
     {
         const string InputError = "Aquest valor no és valid.";
-        const string HourInput = "Introduiu les hores què heu estat estacionat: ";
-        const string MinuteInput = "Introduiu els minuts què heu estat estacionat: ";
-        const string TotalCost = "El cost total és de: {0}";
+        const string InputValue = "Introduiu el número: ";
 
-        double hour; 
-        double minute;
+        int data; 
 
         try
         {
-            Console.WriteLine(HourInput);
-            hour = double.Parse(Console.ReadLine());
-            Console.WriteLine(MinuteInput);
-            minute = int.Parse(Console.ReadLine());
-            Console.WriteLine(TotalCost,CalculateCost(ref hour, ref minute));
-        } catch (FormatException)
+            Console.WriteLine(InputValue);
+            data = int.Parse(Console.ReadLine());
+            Unit(data);
+        } 
+        catch (FormatException)
         {
             Console.WriteLine(InputError);
         }
     }
 
-    public static string CalculateCost(ref double valueHour, ref double valueMinute)
+    public static void Unit(int data)
     {
-        double value = 0.0;
-        valueHour += valueMinute / 60;
-        Console.WriteLine(valueHour);
-        if (valueHour < 2) 
+        const string SumaParells = "La suma de tots els números en posicions parells és: {0}";
+        const string MultiSenars = "El producte de tots el números en posicions senars és: {0}";
+        const string XifraMajorMenor = "La xifra més gran és {0} i la més petita és {1}.";
+
+        int index = 1;
+        int sumParells = 0;
+        int multSenars = 1;
+        int xifraMajor = 0;
+        int xifraMenor = 10;
+        int figure;
+
+        foreach (char c in data.ToString())
         {
-            value = 3.50 * valueHour;
-        } else if (valueHour >= 2 && valueHour <= 5)
-        {
-            value = valueHour * 2;
-        } else if (valueHour >= 6)
-        {
-            value = valueHour * 1.5;
+            figure = c - '0';
+            if (index % 2 == 0)
+            {
+                sumParells = sumParells + figure;
+            } else
+            {
+                multSenars = multSenars * figure;
+            }
+            if (figure > xifraMajor)
+            {
+                xifraMajor = figure;
+            } else if (figure < xifraMenor)
+            {
+                xifraMenor = figure;
+            }
+            index++;
         }
-        return value.ToString("F2");
+
+        Console.WriteLine(SumaParells,sumParells);
+        Console.WriteLine(MultiSenars,multSenars);
+        Console.WriteLine(XifraMajorMenor,xifraMajor,xifraMenor);
     }
 }
