@@ -3,58 +3,56 @@ public class Program
 {
     public static void Main()
     {
-        const string InputError = "Aquest valor no és valid.";
-        const string InputValue = "Introduiu el número: ";
+        const string InsertValue = "Insereix un valor";
+        const string InsertError = "El valor inserit no és valid.";
 
-        int data; 
+        int value;
+        string result = "{0} = 1";
 
         try
         {
-            Console.WriteLine(InputValue);
-            data = int.Parse(Console.ReadLine());
-            Unit(data);
-        } 
-        catch (FormatException)
+            Console.WriteLine(InsertValue);
+            value = int.Parse(Console.ReadLine());
+            if (value < 0)
+            {
+                Console.WriteLine(InsertError);
+            } else
+            {
+                Descomposition(value, ref result);
+                Console.WriteLine(result, value);
+            }
+        } catch (FormatException)
         {
-            Console.WriteLine(InputError);
+            Console.WriteLine(InsertError);
         }
     }
 
-    public static void Unit(int data)
+    public static void Descomposition(int value, ref string result)
     {
-        const string SumaParells = "La suma de tots els números en posicions parells és: {0}";
-        const string MultiSenars = "El producte de tots el números en posicions senars és: {0}";
-        const string XifraMajorMenor = "La xifra més gran és {0} i la més petita és {1}.";
-
-        int index = 1;
-        int sumParells = 0;
-        int multSenars = 1;
-        int xifraMajor = 0;
-        int xifraMenor = 10;
-        int figure;
-
-        foreach (char c in data.ToString())
+        
+        string addDivider = "";
+        string addSpace = " * ";
+        int divider = 2;
+        int dividerCount = 0;
+        int data = value;
+        do
         {
-            figure = c - '0';
-            if (index % 2 == 0)
+            if (data % divider == 0)
             {
-                sumParells = sumParells + figure;
+                data = data / divider;
+                dividerCount++;
             } else
             {
-                multSenars = multSenars * figure;
+                if (dividerCount != 0)
+                {
+                    addDivider = divider + " ^" + dividerCount;
+                    result = result + addSpace + addDivider;
+                }
+                divider++;
+                dividerCount = 0;
             }
-            if (figure > xifraMajor)
-            {
-                xifraMajor = figure;
-            } else if (figure < xifraMenor)
-            {
-                xifraMenor = figure;
-            }
-            index++;
-        }
-
-        Console.WriteLine(SumaParells,sumParells);
-        Console.WriteLine(MultiSenars,multSenars);
-        Console.WriteLine(XifraMajorMenor,xifraMajor,xifraMenor);
+        } while (data > 1);
+        addDivider = divider + " ^" + dividerCount;
+        result = result + addSpace + addDivider;
     }
 }
