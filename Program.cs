@@ -8,6 +8,7 @@ public class Program
         const string ValueInput = "Introduiu un valor decimal: ";
         const string ConvertInput = "Quina conversió voleu fer?";
         const string ConvertError = "Aquesta no és una conversió disponible.";
+        const string Result = "El resultat és: {0}";
 
         string[] Convert = { "1: Celsius a Fahrenheit", "2: Fahrenheit a Celsius", "3: Celsius a Kelvin" };
 
@@ -24,7 +25,8 @@ public class Program
             {
                 Console.WriteLine(Convert[i]);
             }
-            do {
+            do
+            {
                 convertInput = int.Parse(Console.ReadLine());
                 if (convertInput < 1 || convertInput > 3)
                 {
@@ -33,12 +35,23 @@ public class Program
                 }
                 else
                 {
-                    Temperature(ref value, ref convertInput);
-                    Console.WriteLine(Temperature(ref value, ref convertInput));
+                    switch (convertInput)
+                    {
+                        case 1:
+                            Console.WriteLine(Result,ConverCelToFah(ref value));
+                            break;
+                        case 2:
+                            Console.WriteLine(Result,ConvertFahToCelsius(ref value));
+                            break;
+                        case 3:
+                            Console.WriteLine(Result,ConvertCelToKel(ref value));
+                            break;
+                    }
                     completed = true;
                 }
-            }while (tries > 0 && !completed);
+            } while (tries > 0 && !completed);
         }
+
         catch (FormatException)
         {
             Console.WriteLine(InputError);
@@ -46,19 +59,21 @@ public class Program
          
     }
 
-    public static string Temperature(ref double value, ref int convert)
+    public static string ConverCelToFah(ref double value)
     {
-        
-        if (convert == 1)
-        {
-            value = value * 9/5 + 32;
-        } else if (convert == 2) 
-        {
-            value = (value - 32) * 5 / 9;
-        } else if (convert == 3)
-        {
-            value = value + 273.15;
-        }
-            return value.ToString("F2");
+        value = value * 9/5 + 32;
+        return value.ToString("F2");
+    }
+
+    public static string ConvertFahToCelsius(ref double value)
+    {
+        value = (value - 32) * 5 / 9;
+        return value.ToString("F2");
+    }
+
+    public static string ConvertCelToKel(ref double value)
+    {
+        value = value + 273.15;
+        return value.ToString("F2");
     }
 }
